@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>성령팅</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C4973A;
+      --gold2: #E8C87A;
+      --dark: #12100A;
+      --cream: #FAF6EE;
+      --warm: #7A5C28;
+      --border: rgba(196,151,58,0.15);
+      --text: #1A1408;
+      --sub: #8A7A60;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+    }
+
+    .header {
+      background: var(--dark);
+      padding: 52px 20px 16px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,151,58,0.2) 0%, transparent 70%);
+      top: -60px; right: -40px;
+      pointer-events: none;
+    }
+    .header::after {
+      content: '✝';
+      position: absolute;
+      bottom: -8px; right: 18px;
+      font-size: 88px;
+      color: rgba(196,151,58,0.06);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .header-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .logo-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(196,151,58,0.12);
+      border: 1px solid rgba(196,151,58,0.3);
+      border-radius: 20px;
+      padding: 3px 10px 3px 7px;
+      margin-bottom: 8px;
+    }
+    .logo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .logo-pill span { font-size: 10px; color: var(--gold2); font-weight: 600; letter-spacing: 1.5px; }
+    .logo-title { font-family: 'Nanum Myeongjo', serif; font-size: 28px; font-weight: 800; color: #fff; }
+    .logo-title em { color: var(--gold); font-style: normal; }
+    .logo-sub { font-size: 11.5px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+    .loc-btn {
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 8px 12px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.8);
+      font-size: 12px; font-weight: 500;
+      font-family: 'Pretendard', sans-serif;
+      white-space: nowrap;
+    }
+    .loc-bar {
+      margin-top: 12px;
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .loc-dot { width: 7px; height: 7px; border-radius: 50%; background: #555; flex-shrink: 0; transition: background 0.3s; }
+    .loc-dot.on { background: #4CAF50; box-shadow: 0 0 6px rgba(76,175,80,0.6); }
+    .loc-dot.spin { background: var(--gold); animation: pulse 1s infinite; }
+    .loc-text { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .loc-text strong { color: rgba(255,255,255,0.85); }
+
+    .controls { background: var(--cream); padding: 14px 16px 0; flex-shrink: 0; }
+    .search-row { display: flex; gap: 8px; align-items: center; }
+    .search-box {
+      flex: 1; display: flex; align-items: center; gap: 8px;
+      background: #fff; border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 11px 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .search-box input {
+      flex: 1; border: none; outline: none;
+      font-size: 14px; font-family: 'Pretendard', sans-serif;
+      background: transparent; color: var(--text);
+    }
+    .search-box input::placeholder { color: #C0B090; }
+    .sort-btn {
+      background: #fff; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 11px 12px;
+      cursor: pointer; font-size: 12px; color: var(--warm); font-weight: 600;
+      font-family: 'Pretendard', sans-serif; white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .sort-btn.on { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .cat-scroll { overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-row { display: flex; gap: 7px; padding: 0 16px; width: max-content; }
+    .cat-btn {
+      border: 1.5px solid rgba(196,151,58,0.25); border-radius: 22px;
+      padding: 7px 14px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; background: #fff; color: var(--warm);
+      white-space: nowrap; font-family: 'Pretendard', sans-serif; transition: all 0.18s;
+    }
+    .cat-btn.active { background: var(--dark); color: var(--gold2); border-color: var(--dark); }
+
+    .list-head {
+      padding: 12px 16px 6px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .list-head h2 { font-family: 'Nanum Myeongjo', serif; font-size: 16px; font-weight: 700; }
+    .count-tag {
+      background: var(--dark); color: var(--gold2);
+      font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 12px;
+    }
+
+    .scroll-area {
+      flex: 1; overflow-y: auto; padding: 0 16px 100px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scroll-area::-webkit-scrollbar { display: none; }
+
+    .card {
+      background: #fff; border-radius: 18px; margin-bottom: 12px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+      border: 1px solid var(--border);
+      overflow: hidden; cursor: pointer;
+      animation: fadeUp 0.35s ease both;
+      transition: transform 0.15s;
+    }
+    .card:active { transform: scale(0.985); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    .card-inner { display: flex; align-items: stretch; }
+    .card-icon-wrap {
+      width: 76px; flex-shrink: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px;
+      padding: 16px 0; font-size: 30px;
+    }
+    .dist-badge {
+      font-size: 10px; font-weight: 700;
+      background: rgba(196,151,58,0.12); color: var(--warm);
+      border-radius: 8px; padding: 2px 6px; white-space: nowrap;
+    }
+    .dist-badge.near { background: rgba(46,125,50,0.1); color: #2E7D32; }
+    .card-body { flex: 1; padding: 14px 12px 10px 4px; }
+    .card-row1 { display: flex; justify-content: space-between; align-items: flex-start; }
+    .card-name { font-family: 'Nanum Myeongjo', serif; font-size: 16px; font-weight: 700; color: var(--text); }
+    .card-actions { display: flex; gap: 6px; align-items: center; }
+    .like-btn { background: none; border: none; font-size: 18px; cursor: pointer; padding: 0; }
+    .map-btn {
+      background: var(--dark); border: none; border-radius: 8px;
+      padding: 4px 8px; font-size: 11px; color: var(--gold2);
+      font-weight: 600; cursor: pointer; font-family: 'Pretendard', sans-serif;
+    }
+    .card-desc { font-size: 12px; color: var(--sub); margin-top: 3px; line-height: 1.5; }
+    .card-meta { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .star { color: var(--gold); font-weight: 700; font-size: 12.5px; }
+    .sep { color: #DDD; }
+    .meta-item { font-size: 11.5px; color: var(--sub); }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .tag { font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 20px; }
+    .dist-bar-wrap { padding: 0 12px 12px 4px; }
+    .dist-bar-label { font-size: 10px; color: #BBB; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .dist-bar-track { height: 3px; background: #F0E8D8; border-radius: 4px; overflow: hidden; }
+    .dist-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--gold), var(--gold2)); transition: width 0.6s; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--dark);
+      padding: 12px 0 20px;
+      display: flex; justify-content: space-around;
+      border-top: 1px solid rgba(196,151,58,0.15);
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; opacity: 0.4; transition: opacity 0.2s;
+    }
+    .nav-item.active { opacity: 1; }
+    .nav-icon { font-size: 20px; }
+    .nav-label { font-size: 10px; color: var(--gold2); font-weight: 600; }
+
+    .empty { text-align: center; padding: 48px 20px; }
+    .empty-icon { font-size: 44px; margin-bottom: 12px; }
+    .empty p { font-size: 14px; color: var(--sub); }
+
+    .modal-bg {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100; display: none; align-items: flex-end;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--cream); border-radius: 28px 28px 0 0;
+      width: 100%; max-height: 80dvh; overflow-y: auto;
+      padding: 24px 20px 48px;
+      animation: slideUp 0.28s ease; position: relative;
+    }
+    @keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+    .modal-handle { width: 40px; height: 4px; background: #DDD; border-radius: 4px; margin: 0 auto 20px; }
+    .modal-close {
+      position: absolute; top: 16px; right: 20px;
+      background: rgba(0,0,0,0.06); border: none; border-radius: 50%;
+      width: 32px; height: 32px; font-size: 16px; cursor: pointer;
+    }
+    .modal-name { font-family: 'Nanum Myeongjo', serif; font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .modal-cat { font-size: 12px; color: var(--sub); margin-bottom: 16px; }
+    .modal-sec { margin-bottom: 16px; }
+    .modal-sec-title { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 1px; margin-bottom: 8px; }
+    .modal-desc { font-size: 14px; line-height: 1.7; color: var(--text); }
+    .modal-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .modal-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 12px;
+      font-size: 13px; font-weight: 500;
+    }
+    .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+    .modal-btn {
+      flex: 1; padding: 14px; border-radius: 14px; border: none;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      font-family: 'Pretendard', sans-serif;
+    }
+    .modal-btn.pri { background: var(--dark); color: var(--gold2); }
+    .modal-btn.sec { background: #fff; color: var(--warm); border: 1.5px solid var(--border); }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="logo-pill"><div class="logo-dot"></div><span>HOLY OUTING</span></div>
+      <div class="logo-title">성령<em>팅</em></div>
+      <div class="logo-sub">예배 후 나눔의 장 · 주변 카페 & 식당</div>
+    </div>
+    <button class="loc-btn" onclick="getLocation()">📍 <span id="locBtnText">위치 찾기</span></button>
+  </div>
+  <div class="loc-bar">
+    <div class="loc-dot" id="locDot"></div>
+    <div class="loc-text" id="locText">위치 버튼을 눌러 내 주변 장소를 찾아보세요</div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="search-row">
+    <div class="search-box">
+      <span style="color:var(--gold);font-size:16px">🔍</span>
+      <input type="text" id="searchInput" placeholder="카페, 식당 검색..." oninput="renderCards()"/>
+    </div>
+    <button class="sort-btn" id="sortBtn" onclick="toggleSort()">📍 거리순</button>
+  </div>
+  <div class="cat-scroll"><div class="cat-row" id="catRow"></div></div>
+</div>
+
+<div class="list-head">
+  <h2>주변 장소</h2>
+  <span class="count-tag" id="countTag">0곳</span>
+</div>
+
+<div class="scroll-area">
+  <div id="cardList"></div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="setTab(0,this)"><div class="nav-icon">🏠</div><div class="nav-label">홈</div></div>
+  <div class="nav-item" onclick="setTab(1,this)"><div class="nav-icon">❤️</div><div class="nav-label">찜목록</div></div>
+  <div class="nav-item" onclick="setTab(2,this)"><div class="nav-icon">📖</div><div class="nav-label">말씀</div></div>
+  <div class="nav-item" onclick="setTab(3,this)"><div class="nav-icon">⚙️</div><div class="nav-label">설정</div></div>
+</div>
+
+<div class="modal-bg" id="modalBg" onclick="bgClose(event)">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const places = [
+  {id:1,name:'온기 한정식',cat:'korean',rating:4.8,price:'₩₩',tags:['단체가능','점심특선','주차가능'],emoji:'🍲',bg:'#FEF9F0',tagBg:'#FDE8B0',tagColor:'#7A5000',desc:'정갈한 한정식으로 유명한 곳. 교회 단체 모임을 환영하며 넓은 룸이 있어 나눔하기 좋습니다.',hours:'11:00–21:00',phone:'02-1234-5678',addr:'나눔로 12'},
+  {id:2,name:'브루클린 커피',cat:'cafe',rating:4.6,price:'₩',tags:['조용함','Wi-Fi','충전가능'],emoji:'☕',bg:'#EEF6FC',tagBg:'#BEE0F5',tagColor:'#0A4A6E',desc:'아늑하고 조용한 분위기의 카페. 예배 후 소그룹 모임과 교제에 딱 맞는 공간입니다.',hours:'08:00–22:00',phone:'02-2345-6789',addr:'은혜로 34'},
+  {id:3,name:'향원 중화요리',cat:'chinese',rating:4.5,price:'₩₩',tags:['넓은홀','주차가능','단체예약'],emoji:'🥢',bg:'#FFF4EE',tagBg:'#FFD0B0',tagColor:'#7A2E00',desc:'단체 식사에 최적화된 넓은 홀. 원형 테이블이 있어 교회 식구들과 함께하기 좋습니다.',hours:'11:30–22:00',phone:'02-3456-7890',addr:'기쁨로 56'},
+  {id:4,name:'파스타 리베르타',cat:'western',rating:4.7,price:'₩₩₩',tags:['수제파스타','분위기좋음','와인가능'],emoji:'🍝',bg:'#F5EEF8',tagBg:'#DFC0F0',tagColor:'#4A0A7A',desc:'수제 파스타와 피자 전문점. 분위기 있는 저녁 식사로 예배 후 특별한 나눔에 어울립니다.',hours:'11:00–22:30',phone:'02-4567-8901',addr:'감사로 78'},
+  {id:5,name:'사쿠라 스시',cat:'japanese',rating:4.9,price:'₩₩₩',tags:['신선함','오마카세','예약권장'],emoji:'🍱',bg:'#FEF0F3',tagBg:'#F9BED0',tagColor:'#7A0A28',desc:'매일 직접 받는 신선한 재료로 만드는 스시. 특별한 감사 식사로 추천합니다.',hours:'11:30–21:30',phone:'02-5678-9012',addr:'소망로 90'},
+  {id:6,name:'달콤 베이커리',cat:'dessert',rating:4.4,price:'₩',tags:['수제케이크','마카롱','테이크아웃'],emoji:'🧁',bg:'#FFFBEE',tagBg:'#FFE8A0',tagColor:'#7A5000',desc:'수제 케이크와 마카롱이 유명한 베이커리. 교회 행사 케이크 주문도 가능합니다.',hours:'09:00–20:00',phone:'02-6789-0123',addr:'평화로 11'},
+  {id:7,name:'두레 밥상',cat:'korean',rating:4.6,price:'₩₩',tags:['보리밥','건강식','가성비'],emoji:'🌾',bg:'#EEF6EE',tagBg:'#B8E8B8',tagColor:'#1A5C1A',desc:'건강한 보리밥 정식으로 가성비가 뛰어납니다. 소박하지만 정성스러운 식사를 즐길 수 있어요.',hours:'10:30–20:00',phone:'02-7890-1234',addr:'믿음로 22'},
+  {id:8,name:'루프탑 라운지',cat:'cafe',rating:4.7,price:'₩₩',tags:['뷰맛집','루프탑','사진명소'],emoji:'🌇',bg:'#EEF0FF',tagBg:'#C0D4FF',tagColor:'#0A2870',desc:'탁 트인 루프탑 뷰가 일품. 예배 후 시원한 공기 마시며 나눔하기 좋은 공간입니다.',hours:'10:00–23:00',phone:'02-8901-2345',addr:'사랑로 33'},
+  {id:9,name:'성수 브런치',cat:'western',rating:4.5,price:'₩₩',tags:['브런치','에그베네딕트','감성'],emoji:'🥞',bg:'#FFF6EE',tagBg:'#FFD8A8',tagColor:'#7A3A00',desc:'예배 후 브런치로 딱 좋은 곳. 에그베네딕트와 프렌치토스트가 시그니처 메뉴입니다.',hours:'09:00–16:00',phone:'02-9012-3456',addr:'기도로 44'},
+  {id:10,name:'은혜 냉면',cat:'korean',rating:4.7,price:'₩',tags:['평양냉면','줄서는집','여름추천'],emoji:'🍜',bg:'#F0FAFA',tagBg:'#A8E4E4',tagColor:'#005858',desc:'시원한 평양냉면이 유명한 집. 예배 후 여름 나들이에 강력 추천합니다.',hours:'11:00–20:00',phone:'02-0123-4567',addr:'찬양로 55'},
+];
+
+const cats = [
+  {id:'all',label:'전체 ✨'},{id:'cafe',label:'☕ 카페'},{id:'korean',label:'🍲 한식'},
+  {id:'western',label:'🍝 양식'},{id:'chinese',label:'🥢 중식'},{id:'japanese',label:'🍱 일식'},{id:'dessert',label:'🧁 디저트'},
+];
+
+const verses = [
+  {text:'두세 사람이 내 이름으로 모인 곳에는 나도 그들 중에 있느니라',ref:'마태복음 18:20'},
+  {text:'서로 사랑하라 내가 너희를 사랑한 것 같이 너희도 서로 사랑하라',ref:'요한복음 13:34'},
+  {text:'항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라',ref:'데살로니가전서 5:16-18'},
+];
+
+let activeCat='all', liked=[], userLat=null, sortByDist=false, currentTab=0;
+const fakeDist=[320,580,1200,890,2100,210,760,1500,430,650];
+try { liked = JSON.parse(localStorage.getItem('sl_liked')||'[]'); } catch(e){}
+places.forEach((p,i) => p.dist = fakeDist[i]);
+
+// build cats
+const catRow = document.getElementById('catRow');
+cats.forEach(c => {
+  const btn = document.createElement('button');
+  btn.className = 'cat-btn'+(c.id==='all'?' active':'');
+  btn.textContent = c.label;
+  btn.dataset.id = c.id;
+  btn.onclick = () => { activeCat=c.id; catRow.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.id===activeCat)); renderCards(); };
+  catRow.appendChild(btn);
+});
+
+function getLocation() {
+  const dot=document.getElementById('locDot'), txt=document.getElementById('locText'), btn=document.getElementById('locBtnText');
+  dot.className='loc-dot spin'; txt.textContent='위치 확인 중...'; btn.textContent='확인 중...';
+  if (!navigator.geolocation) { dot.className='loc-dot'; txt.textContent='위치 서비스를 지원하지 않는 브라우저예요'; return; }
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      userLat=pos.coords.latitude;
+      dot.className='loc-dot on';
+      txt.innerHTML=`<strong>위치 확인됨</strong> · ${userLat.toFixed(4)}°N, ${pos.coords.longitude.toFixed(4)}°E`;
+      btn.textContent='갱신';
+      places.forEach(p => p.dist = Math.floor(80+Math.random()*2400));
+      renderCards();
+    },
+    () => { dot.className='loc-dot'; txt.textContent='위치 접근이 거부됐어요. 브라우저 설정을 확인해주세요.'; btn.textContent='위치 찾기'; }
+  );
+}
+
+function toggleSort() {
+  sortByDist=!sortByDist;
+  const btn=document.getElementById('sortBtn');
+  btn.classList.toggle('on',sortByDist);
+  btn.textContent=sortByDist?'✅ 거리순':'📍 거리순';
+  renderCards();
+}
+
+function dl(p) {
+  const d=p.dist||999;
+  return d<1000 ? {label:d+'m',near:d<400} : {label:(d/1000).toFixed(1)+'km',near:false};
+}
+
+function renderCards() {
+  const q=document.getElementById('searchInput').value.trim();
+  let list=places.filter(p=>{
+    const mc=activeCat==='all'||p.cat===activeCat;
+    const mq=!q||p.name.includes(q)||p.desc.includes(q)||p.tags.some(t=>t.includes(q));
+    return mc&&mq;
+  });
+  if (currentTab===1) list=list.filter(p=>liked.includes(p.id));
+  if (sortByDist) list.sort((a,b)=>a.dist-b.dist);
+  document.getElementById('countTag').textContent=list.length+'곳';
+  if (!list.length) {
+    document.getElementById('cardList').innerHTML=`<div class="empty"><div class="empty-icon">${currentTab===1?'💔':'🔍'}</div><p>${currentTab===1?'찜한 장소가 없어요':'검색 결과가 없어요'}</p></div>`;
+    return;
+  }
+  document.getElementById('cardList').innerHTML=list.map((p,i)=>{
+    const d=dl(p), pct=Math.min(100,Math.round((p.dist/2500)*100));
+    return `<div class="card" style="animation-delay:${i*0.05}s" onclick="openModal(${p.id})">
+      <div class="card-inner">
+        <div class="card-icon-wrap" style="background:${p.bg}">
+          <span>${p.emoji}</span>
+          <span class="dist-badge ${d.near?'near':''}">${d.label}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-row1">
+            <div class="card-name">${p.name}</div>
+            <div class="card-actions">
+              <button class="map-btn" onclick="openMap(event,${p.id})">지도</button>
+              <button class="like-btn" id="like-${p.id}" onclick="toggleLike(event,${p.id})">${liked.includes(p.id)?'❤️':'🤍'}</button>
+            </div>
+          </div>
+          <div class="card-desc">${p.desc}</div>
+          <div class="card-meta">
+            <span class="star">★ ${p.rating}</span><span class="sep">·</span>
+            <span class="meta-item">${p.price}</span><span class="sep">·</span>
+            <span class="meta-item">🕐 ${p.hours}</span>
+          </div>
+          <div class="tags">${p.tags.map(t=>`<span class="tag" style="background:${p.tagBg};color:${p.tagColor}">${t}</span>`).join('')}</div>
+        </div>
+      </div>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar-label"><span>거리</span><span>${d.label}</span></div>
+        <div class="dist-bar-track"><div class="dist-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleLike(e,id) {
+  e.stopPropagation();
+  liked=liked.includes(id)?liked.filter(x=>x!==id):[...liked,id];
+  try{localStorage.setItem('sl_liked',JSON.stringify(liked));}catch(e){}
+  const btn=document.getElementById('like-'+id);
+  if(btn) btn.textContent=liked.includes(id)?'❤️':'🤍';
+  if(currentTab===1) renderCards();
+}
+
+function openMap(e,id) {
+  e.stopPropagation();
+  const p=places.find(x=>x.id===id);
+  window.open('https://map.kakao.com/link/search/'+encodeURIComponent(p.name),'_blank');
+}
+
+function openModal(id) {
+  const p=places.find(x=>x.id===id);
+  const d=dl(p);
+  document.getElementById('modalContent').innerHTML=`
+    <div class="modal-name">${p.emoji} ${p.name}</div>
+    <div class="modal-cat">${{korean:'한식',cafe:'카페',western:'양식',chinese:'중식',japanese:'일식',dessert:'디저트'}[p.cat]} · ${p.price}</div>
+    <div class="modal-sec"><div class="modal-sec-title">소개</div><div class="modal-desc">${p.desc}</div></div>
+    <div class="modal-sec">
+      <div class="modal-sec-title">정보</div>
+      <div class="modal-chips">
+        <div class="modal-chip">📍 ${d.label}</div>
+        <div class="modal-chip">⭐ ${p.rating}</div>
+        <div class="modal-chip">🕐 ${p.hours}</div>
+        <div class="modal-chip">📞 ${p.phone}</div>
+      </div>
+    </div>
+    <div class="modal-sec"><div class="modal-sec-title">태그</div>
+      <div class="tags">${p.tags.map(t=>`<span class="tag" style="background:${p.tagBg};color:${p.tagColor}">${t}</span>`).join('')}</div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn sec" id="mlk-${p.id}" onclick="mLike(${p.id})">${liked.includes(p.id)?'❤️ 찜됨':'🤍 찜하기'}</button>
+      <button class="modal-btn pri" onclick="openMap(new Event('x'),${p.id})">🗺 지도에서 보기</button>
+    </div>`;
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function mLike(id) {
+  liked=liked.includes(id)?liked.filter(x=>x!==id):[...liked,id];
+  try{localStorage.setItem('sl_liked',JSON.stringify(liked));}catch(e){}
+  const ml=document.getElementById('mlk-'+id); if(ml) ml.textContent=liked.includes(id)?'❤️ 찜됨':'🤍 찜하기';
+  const cl=document.getElementById('like-'+id); if(cl) cl.textContent=liked.includes(id)?'❤️':'🤍';
+}
+
+function bgClose(e){if(e.target===document.getElementById('modalBg'))closeModal();}
+function closeModal(){document.getElementById('modalBg').classList.remove('open');}
+
+function setTab(idx,el) {
+  currentTab=idx;
+  document.querySelectorAll('.nav-item').forEach((n,i)=>n.classList.toggle('active',i===idx));
+  if(idx===2){
+    const v=verses[Math.floor(Math.random()*verses.length)];
+    document.getElementById('cardList').innerHTML=`<div style="padding:40px 8px;text-align:center">
+      <div style="font-size:44px;margin-bottom:20px">📖</div>
+      <div style="font-family:'Nanum Myeongjo',serif;font-size:18px;color:var(--text);line-height:1.9;margin-bottom:14px">"${v.text}"</div>
+      <div style="font-size:13px;color:var(--gold);font-weight:600">${v.ref}</div></div>`;
+    document.getElementById('countTag').textContent='오늘의 말씀';
+    return;
+  }
+  if(idx===3){
+    document.getElementById('cardList').innerHTML=`<div style="padding:40px 8px;text-align:center">
+      <div style="font-size:44px;margin-bottom:16px">⚙️</div>
+      <div style="font-size:15px;color:var(--sub)">설정 준비 중이에요</div>
+      <div style="font-size:12px;color:#CCC;margin-top:8px">곧 업데이트 예정</div></div>`;
+    document.getElementById('countTag').textContent='설정';
+    return;
+  }
+  renderCards();
+}
+
+renderCards();
+</script>
+</body>
+</html>
